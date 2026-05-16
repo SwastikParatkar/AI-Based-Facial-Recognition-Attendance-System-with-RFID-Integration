@@ -1,0 +1,314 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                   🎯 ATTENDANCE SYSTEM - COMPLETE REFERENCE                   ║
+║                        All Terminal Commands & Guides                          ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+
+█████████████████████████████████████████████████████████████████████████████████
+  🚀 QUICK START - 3 STEPS ONLY
+█████████████████████████████████████████████████████████████████████████████████
+
+STEP 1: Navigate to Project
+────────────────────────────
+cd c:\Intership\ai-rfid-facial-attendance-platform-main\attendence-python
+
+
+STEP 2: Run Attendance System
+──────────────────────────────
+python attendance_cam.py 20-04-2026/14:30:00
+
+Note: Change 20-04-2026/14:30:00 to current date/time (DD-MM-YYYY/HH:MM:SS)
+
+
+STEP 3: Press 'C' to Capture, 'D' to Done, 'ESC' to Exit
+
+
+█████████████████████████████████████████████████████████████████████████████████
+  📊 DATABASE VERIFICATION - ALL COMMANDS
+█████████████████████████████████████████████████████████████████████████████████
+
+VIEW ALL ATTENDANCE RECORDS:
+─────────────────────────────
+& "C:\xampp\mysql\bin\mysql.exe" -u root attendance_by_day -e "SELECT * FROM attendances;"
+
+
+VIEW ATTENDANCE WITH FORMATTED DATE:
+────────────────────────────────────
+& "C:\xampp\mysql\bin\mysql.exe" -u root attendance_by_day -e "SELECT id, class, sub, DATE_FORMAT(date, '%Y-%m-%d') as date, attendence FROM attendances;"
+
+
+VIEW TODAY'S ATTENDANCE (April 20, 2026):
+─────────────────────────────────────────
+& "C:\xampp\mysql\bin\mysql.exe" -u root attendance_by_day -e "SELECT * FROM attendances WHERE date='2026-04-20';"
+
+
+VIEW ATTENDANCE FOR SPECIFIC DATE:
+──────────────────────────────────
+& "C:\xampp\mysql\bin\mysql.exe" -u root attendance_by_day -e "SELECT * FROM attendances WHERE date='2026-05-15';"
+
+
+VIEW ATTENDANCE BY CLASS:
+────────────────────────
+& "C:\xampp\mysql\bin\mysql.exe" -u root attendance_by_day -e "SELECT * FROM attendances WHERE class='BCA';"
+
+
+VIEW ATTENDANCE BY SUBJECT:
+───────────────────────────
+& "C:\xampp\mysql\bin\mysql.exe" -u root attendance_by_day -e "SELECT * FROM attendances WHERE sub='C Programming';"
+
+
+COUNT TOTAL ATTENDANCE RECORDS:
+───────────────────────────────
+& "C:\xampp\mysql\bin\mysql.exe" -u root attendance_by_day -e "SELECT COUNT(*) as 'Total Records' FROM attendances;"
+
+
+COUNT ATTENDANCE FOR SPECIFIC DATE:
+───────────────────────────────────
+& "C:\xampp\mysql\bin\mysql.exe" -u root attendance_by_day -e "SELECT COUNT(*) as 'Present Students' FROM attendances WHERE date='2026-04-20';"
+
+
+█████████████████████████████████████████████████████████████████████████████████
+  👥 STUDENT & CLASS MANAGEMENT COMMANDS
+█████████████████████████████████████████████████████████████████████████████████
+
+VIEW ALL STUDENTS:
+──────────────────
+& "C:\xampp\mysql\bin\mysql.exe" -u root attendance_by_day -e "SELECT * FROM students_of_bca;"
+
+
+VIEW STUDENT WITH ROLL NUMBER:
+──────────────────────────────
+& "C:\xampp\mysql\bin\mysql.exe" -u root attendance_by_day -e "SELECT roll_no, student_name as name, image_name FROM students_of_bca WHERE roll_no=1;"
+
+
+VIEW ALL CLASSES:
+─────────────────
+& "C:\xampp\mysql\bin\mysql.exe" -u root attendance_by_day -e "SELECT * FROM classes;"
+
+
+VIEW ALL TEACHERS:
+──────────────────
+& "C:\xampp\mysql\bin\mysql.exe" -u root attendance_by_day -e "SELECT rf_id, name, email, class1, sub1 FROM teachers;"
+
+
+█████████████████████████████████████████████████████████████████████████████████
+  🎓 STUDENT TRAINING/ENROLLMENT COMMANDS
+█████████████████████████████████████████████████████████████████████████████████
+
+TRAIN NEW STUDENT:
+──────────────────
+cd c:\Intership\ai-rfid-facial-attendance-platform-main\attendence-python
+python train.py student_name
+
+Example:
+python train.py prashantsingh
+
+
+RETRAIN EXISTING STUDENT (Overwrites Old Data):
+────────────────────────────────────────────────
+python train.py upendra
+
+
+LIST ALL TRAINING DATA:
+───────────────────────
+Get-ChildItem "c:\Intership\ai-rfid-facial-attendance-platform-main\attendence-python\att_faces" -Directory
+
+
+COUNT TRAINING SAMPLES FOR STUDENT:
+───────────────────────────────────
+(Get-ChildItem "c:\Intership\ai-rfid-facial-attendance-platform-main\attendence-python\att_faces\prashantsingh" -File | Measure-Object).Count
+
+
+█████████████████████████████████████████████████████████████████████████████████
+  ⚙️ SYSTEM CONFIGURATION & SETTINGS
+█████████████████████████████████████████████████████████████████████████████████
+
+CHANGE CLASS NAME:
+──────────────────
+Edit file: c:\Intership\ai-rfid-facial-attendance-platform-main\attendence-python\attendance_cam.py
+Find: CLASS_ROOM = "BCA"
+Change to: CLASS_ROOM = "Your_Class_Name"
+
+
+CHANGE SUBJECT NAME:
+────────────────────
+Edit file: c:\Intership\ai-rfid-facial-attendance-platform-main\attendence-python\attendance_cam.py
+Find: SUBJECT_NAME = "C Programming"
+Change to: SUBJECT_NAME = "Your_Subject"
+
+
+CHANGE DATABASE NAME:
+─────────────────────
+Edit file: c:\Intership\ai-rfid-facial-attendance-platform-main\AttedenceUpdate\database\db_conection.php
+Find: mysqli_connect("localhost", "root", "", "attendance_by_day");
+Change to: mysqli_connect("localhost", "root", "", "your_database_name");
+
+
+█████████████████████████████████████████████████████████████████████████████████
+  🗄️ DATABASE MANAGEMENT COMMANDS
+█████████████████████████████████████████████████████████████████████████████████
+
+DELETE ALL ATTENDANCE RECORDS:
+─────────────────────────────
+& "C:\xampp\mysql\bin\mysql.exe" -u root attendance_by_day -e "DELETE FROM attendances;"
+
+
+DELETE ATTENDANCE FOR SPECIFIC DATE:
+────────────────────────────────────
+& "C:\xampp\mysql\bin\mysql.exe" -u root attendance_by_day -e "DELETE FROM attendances WHERE date='2026-04-20';"
+
+
+RESET ATTENDANCE TABLE AUTO-INCREMENT:
+───────────────────────────────────────
+& "C:\xampp\mysql\bin\mysql.exe" -u root attendance_by_day -e "ALTER TABLE attendances AUTO_INCREMENT=1;"
+
+
+BACKUP DATABASE:
+────────────────
+& "C:\xampp\mysql\bin\mysqldump.exe" -u root attendance_by_day > "C:\attendance_backup.sql"
+
+
+RESTORE DATABASE:
+─────────────────
+Get-Content "C:\attendance_backup.sql" -Raw | & "C:\xampp\mysql\bin\mysql.exe" -u root attendance_by_day
+
+
+█████████████████████████████████████████████████████████████████████████████████
+  🌐 WEB DASHBOARD
+█████████████████████████████████████████████████████████████████████████████████
+
+ADMIN LOGIN:
+────────────
+URL: http://localhost/AttedenceUpdate/
+Phone: 1234567890
+Password: admin
+
+FEATURES:
+─────────
+✓ View all attendance records
+✓ Manage students
+✓ Manage teachers
+✓ Manage classes
+✓ Export attendance
+
+
+█████████████████████████████████████████████████████████████████████████████████
+  ✅ CURRENT SYSTEM STATUS
+█████████████████████████████████████████████████████████████████████████████████
+
+DATABASE:
+──────────
+✓ Name: attendance_by_day
+✓ Tables: 6 (admin_account, classes, students_of_bca, teachers, subjects, attendances)
+✓ Status: Active & Connected
+
+TRAINING DATA:
+───────────────
+✓ prashantsingh: 50 face samples trained
+✓ upendra: 50 face samples trained
+✓ Face recognition model: Ready
+
+PYTHON ENGINE:
+───────────────
+✓ Version: 3.11.3
+✓ Dependencies: opencv-contrib-python, requests, numpy
+✓ Status: All packages installed
+
+WEBCAM:
+────────
+✓ Device: Ready (USB camera)
+✓ Resolution: Auto-detected
+✓ Status: Available
+
+
+█████████████████████████████████████████████████████████████████████████████████
+  📈 EXPECTED DATABASE OUTPUT AFTER RUNNING SYSTEM
+█████████████████████████████████████████████████████████████████████████████████
+
+When you run the attendance system and capture faces, database will have:
+
+id | class | sub           | rfid      | date       | attendence
+---|-------|---------------|-----------|------------|────────────
+1  | BCA   | C Programming | FACE_ONLY | 2026-04-20 | ["1","2"]
+2  | BCA   | C Programming | FACE_ONLY | 2026-04-20 | ["1"]
+
+WHERE:
+- id: Auto-incremented record ID
+- class: Class name (BCA)
+- sub: Subject name (C Programming)
+- rfid: FACE_ONLY (facial recognition was used)
+- date: Attendance date
+- attendence: JSON array with roll numbers of present students
+
+
+█████████████████████████████████████████████████████████████████████████████████
+  🔧 TROUBLESHOOTING COMMON ISSUES
+█████████████████████████████████████████████████████████████████████████████████
+
+ISSUE: "MySQL Connection Failed"
+SOLUTION:
+─────────
+1. Open XAMPP Control Panel
+2. Click "Start" for both Apache and MySQL
+3. Wait 5 seconds for connection
+4. Run attendance system again
+
+
+ISSUE: "No Camera Found / Camera Not Working"
+SOLUTION:
+──────────
+1. Check USB webcam is physically connected
+2. Try different USB port
+3. Restart Python script
+4. Check Device Manager for camera
+
+
+ISSUE: "Empty Training Data Error"
+SOLUTION:
+──────────
+1. Run: python train.py prashantsingh
+2. Run: python train.py upendra
+3. Move head around during capture
+4. Wait for 50 samples to complete
+
+
+ISSUE: "Port 8081 Already in Use"
+SOLUTION:
+──────────
+1. Find what's using port 8081: netstat -ano | findstr :8081
+2. Kill process: taskkill /PID <process_id> /F
+3. Or change port in code
+
+
+ISSUE: "No Records in Database After Running"
+SOLUTION:
+──────────
+1. Make sure you pressed 'C' to capture
+2. Make sure students' faces were detected (green box)
+3. Check if capture was successful (console output)
+4. Use database query to verify records
+
+
+█████████████████████████████████████████████████████████████████████████████████
+  📞 QUICK REFERENCE - IMPORTANT PATHS
+█████████████████████████████████████████████████████████████████████████████████
+
+Python Project:
+c:\Intership\ai-rfid-facial-attendance-platform-main\attendence-python\
+
+Training Data (Faces):
+c:\Intership\ai-rfid-facial-attendance-platform-main\attendence-python\att_faces\
+
+PHP Backend:
+c:\xampp\htdocs\AttedenceUpdate\
+
+Database File:
+MySQL (Running on XAMPP)
+
+Configuration File:
+c:\xampp\htdocs\AttedenceUpdate\database\db_conection.php
+
+
+█████████████████████████████████████████████████████████████████████████████████
+  ⭐ YOU'RE ALL SET! SYSTEM IS READY FOR PRODUCTION
+█████████████████████████████████████████████████████████████████████████████████
